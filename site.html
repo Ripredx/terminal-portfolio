@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal Portfolio</title>
+<style>
+  body {
+    margin: 0;
+    background-color: #0d1117;
+    color: #00ff00;
+    font-family: 'Roboto Mono', 'Courier New', monospace;
+    font-size: 15px;
+  }
+  #terminal {
+    padding: 20px;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .prompt {
+    color: #00ff00;
+  }
+  #input-line {
+    display: flex;
+  }
+  #command-input {
+    background: transparent;
+    border: none;
+    color: #00ff00;
+    font-family: inherit;
+    font-size: inherit;
+    flex: 1;
+    outline: none;
+  }
+  .cursor {
+    display: inline-block;
+    width: 10px;
+    background-color: #00ff00;
+    margin-left: 2px;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  .output-line {
+    margin: 2px 0;
+  }
+  a {
+    color: #00bfff;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div id="terminal">
+  <div class="output-line">Ziyaretçi Terminali v1.0</div>
+  <div class="output-line">(c) 2025 Dayıoğlu. Tüm hakları saklıdır.</div>
+  <div class="output-line">Komut listesi için 'help' yazın.</div>
+  <br>
+  <div id="output"></div>
+  <div id="input-line">
+    <span class="prompt">user@portfolio:~$&nbsp;</span>
+    <input type="text" id="command-input" autofocus autocomplete="off">
+    <span class="cursor"></span>
+  </div>
+</div>
+
+<script>
+  const input = document.getElementById("command-input");
+  const output = document.getElementById("output");
+  const terminal = document.getElementById("terminal");
+
+  const commands = {
+    help: `Kullanabileceğin komutlar:<br>
+      <strong>about</strong> - Hakkımda bilgi<br>
+      <strong>projects</strong> - Projelerimi gösterir<br>
+      <strong>contact</strong> - İletişim bilgileri<br>
+      <strong>clear</strong> - Terminali temizler<br>
+      <strong>help</strong> - Bu listeyi gösterir`,
+
+    about: `Ben <strong>Dayıoğlu</strong>, bir yazılım geliştiricisiyim.<br>
+      Frontend, backend ve yapay zekâ tabanlı uygulamalarda çalışıyorum.<br>
+      Hedefim, teknolojiyle işe yarar ve estetik şeyler üretmek.`,
+
+    projects: `[1] SnapText - OCR + Ekran Görüntüsü Uygulaması<br>
+      [2] Fantastik Meslekler Kariyer Merkezi - Web Projesi<br>
+      [3] Viking Workout Plan - Fitness Asistanı<br>
+      [4] Portfolio CMD - Bu site.<br>
+      Daha fazla proje: <a href="https://github.com/" target="_blank">GitHub Profilim</a>`,
+
+    contact: `E-posta: <a href="mailto:dayioglu@example.com">dayioglu@example.com</a><br>
+      GitHub: <a href="https://github.com/" target="_blank">github.com/dayioglu</a><br>
+      LinkedIn: <a href="https://linkedin.com/" target="_blank">linkedin.com/in/dayioglu</a>`,
+
+    clear: "clear"
+  };
+
+  function addLine(text, cls="output-line") {
+    const line = document.createElement("div");
+    line.className = cls;
+    line.innerHTML = text;
+    output.appendChild(line);
+    terminal.scrollTop = terminal.scrollHeight;
+  }
+
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const command = input.value.trim();
+      addLine(`<span class="prompt">user@portfolio:~$</span> ${command}`);
+      handleCommand(command);
+      input.value = "";
+    }
+  });
+
+  function handleCommand(cmd) {
+    if (!cmd) return;
+    const lower = cmd.toLowerCase();
+    if (commands[lower]) {
+      if (lower === "clear") {
+        output.innerHTML = "";
+        return;
+      }
+      addLine(commands[lower]);
+    } else {
+      addLine(`Komut bulunamadı: <strong>${cmd}</strong>`);
+    }
+  }
+</script>
+</body>
+</html>
